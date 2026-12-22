@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(jerboaengine VERSION 1.0 LANGUAGES CXX)
+project(jerboaengine VERSION 1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -35,32 +35,22 @@ fetchcontent_declare(
 )
 
 fetchcontent_declare(
-  SDL3
-  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-  GIT_TAG release-3.2.18
-  GIT_SHALLOW TRUE
-)
-
-fetchcontent_declare(
-  glm
-  GIT_REPOSITORY https://github.com/g-truc/glm.git
-  GIT_TAG 1.0.2
-)
-
-fetchcontent_declare(
   glad
-  GIT_REPOSITORY https://github.com/Davidde/glad.git
+  GIT_REPOSITORY https://github.com/Dav1dde/glad.git
   GIT_TAG v2.0.8
+  GIT_SHALLOW TRUE
+  SOURCE_SUBDIR cmake
 )
 
-fetchcontent_makeavailable(json SDL3 glm glad)
+fetchcontent_makeavailable(json glad)
+
+glad_add_library(glad_gl_core_46 STATIC REPRODUCIBLE API gl:core=4.6)
 
 if(EDITOR)
   fetchcontent_makeavailable(imgui nfd)
 
   add_library(imgui STATIC
 ${imgui_SOURCE_DIR}/imgui.cpp
-${imgui_SOURCE_DIR}/imgui_demo.cpp
 ${imgui_SOURCE_DIR}/imgui_draw.cpp
 ${imgui_SOURCE_DIR}/imgui_tables.cpp
 ${imgui_SOURCE_DIR}/imgui_widgets.cpp
@@ -103,12 +93,18 @@ imgui nfd
 endif()
 
 find_package(OpenGL REQUIRED)
+find_package(SDL3 CONFIG REQUIRED)
+find_package(glm CONFIG REQUIRED)
+
+target_link_libraries(${PROJECT_NAME} PUBLIC
+glm::glm
+)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
 nlohmann_json::nlohmann_json
 SDL3::SDL3
-glm::glm
 OpenGL::GL
+glad_gl_core_46
 )
 
 option(ENABLE_SANITIZERS "Enable AddressSanitizer and UBSan" OFF)
