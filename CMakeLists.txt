@@ -47,7 +47,13 @@ fetchcontent_declare(
   GIT_TAG 1.0.2
 )
 
-fetchcontent_makeavailable(json SDL3 glm)
+fetchcontent_declare(
+  glad
+  GIT_REPOSITORY https://github.com/Davidde/glad.git
+  GIT_TAG v2.0.8
+)
+
+fetchcontent_makeavailable(json SDL3 glm glad)
 
 if(EDITOR)
   fetchcontent_makeavailable(imgui nfd)
@@ -96,10 +102,13 @@ imgui nfd
 
 endif()
 
+find_package(OpenGL REQUIRED)
+
 target_link_libraries(${PROJECT_NAME} PRIVATE
 nlohmann_json::nlohmann_json
 SDL3::SDL3
 glm::glm
+OpenGL::GL
 )
 
 option(ENABLE_SANITIZERS "Enable AddressSanitizer and UBSan" OFF)
