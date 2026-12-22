@@ -1,9 +1,10 @@
 # jerboaengine
 
 ## tasks
-1. (editor/main) create an initial working window with sdl3 and imgui hello world
-2. (core/runtime/runtime) organize the window part and turn it into the runtime (for now, responsible just for initializing and killing a game window)
-3. (editor/main) editor (just the imgui part from initial window but separated from the core, works like a game so it calls runtime methods and has the main loop)
-4. (core/resources/resource) create resources and their save/load system
-5. (core/nodes/node, core/resources/scene) create nodes and scene
-6. (core/resources/resourcesaver) implement scene to json saving
+1. (editor/main) create an initial working window with sdl3 [X]
+2. (core/runtime/runtime) organize the window part and turn it into the runtime (for now, responsible just for initializing and killing a game window) [X]
+3. (core/nodes/node, core/resources/scene) create nodes and scene
+4. (editor/views, editor/main) create custom nodes that represent the editor pages (start page, project manager, editor, ...) and build a hardcoded scene with them inside main.cpp
+4. (core/runtime) make runtime update the scene tree
+5. (core/resources/resource, core/resources/resource_saver) create resources and their save/load system (json), each resource implements what will be saved
+6. (core/resources/scene) scene now inherits resource, implement scene to json saving
