@@ -1,22 +1,23 @@
+#include "core/nodes/node.h"
+#include "core/resources/scene.h"
 #include "core/runtime/runtime.h"
 #include "editor/view/main_view.h"
 #include "imgui.h"
 #include "imgui_impl_opengl3.h"
 #include "imgui_impl_sdl3.h"
 #include <SDL3/SDL_video.h>
-#include <iostream>
 #include <memory>
-#include <ostream>
+#include <utility>
 
 int main() {
-  std::cout << "Hello jerboa!" << std::endl;
-
   Runtime runtime;
 
-  Scene mainScene;
+  Scene gameMainScene;
+  Node *player = gameMainScene.root->AddChild(std::make_unique<Node>("Player"));
 
-  MainView *mainView =
-      mainScene.root->AddChild(std::make_unique<MainView>("MainView"));
+  Scene editorScene;
+  MainView *mainView = editorScene.root->AddChild(
+      std::make_unique<MainView>(std::move(gameMainScene)));
 
   int ret = runtime.Init();
   if (ret == 0) {
@@ -33,12 +34,10 @@ int main() {
 
     ImGui_ImplSDL3_InitForOpenGL(runtime.window, runtime.ctx);
     ImGui_ImplOpenGL3_Init(runtime.glsl_version);
-    runtime.Start(mainScene, [](const SDL_Event &event) {
+    runtime.Start(editorScene, [](const SDL_Event &event) {
       ImGui_ImplSDL3_ProcessEvent(&event);
     });
   }
   runtime.Term();
-
-  std::cout << "Bye jerboa" << std::endl;
   return ret;
 }

@@ -45,6 +45,7 @@ void MainView::Draw() {
   ImGui::End();
 
   ImGui::Begin("Scene");
+  sceneWindow.DrawWindow(*currentScene.root, selectedNode);
   ImGui::End();
 
   ImGui::Begin("FileSystem");

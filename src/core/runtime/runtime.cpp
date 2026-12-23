@@ -3,12 +3,13 @@
 #include "SDL3/SDL_events.h"
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_log.h"
-#include "SDL3/SDL_render.h"
 #include "SDL3/SDL_video.h"
 #include "core/resources/scene.h"
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_hints.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3/SDL_stdinc.h>
+#include <SDL3/SDL_system.h>
 #include <glad/gl.h>
 
 int Runtime::Init() {
@@ -31,12 +32,6 @@ int Runtime::Init() {
                             SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
   if (!window) {
     SDL_Log("SDL_CreateWindow() Error: %s", SDL_GetError());
-    return -1;
-  }
-
-  renderer = SDL_CreateRenderer(window, NULL);
-  if (!renderer) {
-    SDL_Log("SDL_CreateRenderer() Error: %s", SDL_GetError());
     return -1;
   }
 
@@ -81,20 +76,22 @@ void Runtime::Start(Scene &mainScene, EventCallback callback) {
         running = false;
         break;
       }
-
-      Uint64 now = SDL_GetPerformanceCounter();
-      double delta = (double)(now - last_counter) / (double)freq;
-      last_counter = now;
-
-      if (delta > 0.05) {
-        delta = 0.05;
-      }
-
-      mainScene.root->UpdateTree(delta);
-      glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-      glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-      mainScene.root->DrawTree();
-      SDL_GL_SwapWindow(window);
     }
+    if (!running)
+      break;
+
+    Uint64 now = SDL_GetPerformanceCounter();
+    double delta = (double)(now - last_counter) / (double)freq;
+    last_counter = now;
+
+    if (delta > 0.05) {
+      delta = 0.05;
+    }
+
+    mainScene.root->UpdateTree(delta);
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    mainScene.root->DrawTree();
+    SDL_GL_SwapWindow(window);
   }
 }
