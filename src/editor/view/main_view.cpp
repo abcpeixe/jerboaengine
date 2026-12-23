@@ -35,6 +35,7 @@ void MainView::Draw() {
                                ImGuiDockNodeFlags_PassthruCentralNode);
 
   ImGui::Begin("Game");
+  // aqui dentro chamar a função de desenho de cada "page"
   ImGui::End();
 
   ImGui::Begin("Code");
