@@ -1,5 +1,5 @@
 #include "core/runtime/runtime.h"
-#include "editor/views/project_manager.h"
+#include "editor/view/main_view.h"
 #include "imgui.h"
 #include "imgui_impl_opengl3.h"
 #include "imgui_impl_sdl3.h"
@@ -15,8 +15,8 @@ int main() {
 
   Scene mainScene;
 
-  ProjectManager *projectManager = mainScene.root->AddChild(
-      std::make_unique<ProjectManager>("ProjectManager"));
+  MainView *mainView =
+      mainScene.root->AddChild(std::make_unique<MainView>("MainView"));
 
   int ret = runtime.Init();
   if (ret == 0) {
